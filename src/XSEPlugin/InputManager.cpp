@@ -99,7 +99,8 @@ namespace
 
         void Finalize()
         {
-            if (kbExtraExit.IsActive() || keyboard.IsActive() || gpExtraExit.IsActive() || gamepad.IsActive()) {
+            const bool hotkey = InputManager::closeHotkeyEnabled.load() && (keyboard.IsActive() || gamepad.IsActive());
+            if (hotkey || kbExtraExit.IsActive() || gpExtraExit.IsActive()) {
                 ImGui::Menu::GetSingleton()->Close();
             }
         }
@@ -141,7 +142,10 @@ void InputManager::Process(const RE::InputEvent* const* a_event)
     }
 
     if (InputBlocker::IsNotBlocked()) {
-        ProcessHotkey(std::addressof(openCtx), a_event);
+        // Open hotkey off (a host menu such as Risa's opens MFM through the API): nothing to do while closed.
+        if (openHotkeyEnabled.load()) {
+            ProcessHotkey(std::addressof(openCtx), a_event);
+        }
     } else {
         ImGui::TranslateInputEvent(a_event);
         ProcessHotkey(std::addressof(closeCtx), a_event);

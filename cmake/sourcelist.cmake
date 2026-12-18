@@ -1,4 +1,5 @@
 set(PROJECT_SOURCES
+    "src/XSEPlugin/API.cpp"
     "src/XSEPlugin/Base/Configuration.cpp"
     "src/XSEPlugin/Base/Translation.cpp"
     "src/XSEPlugin/Core.cpp"

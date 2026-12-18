@@ -38,6 +38,12 @@ public:
     static void Process(const RE::InputEvent* const* a_event);
     static void Cleanup();
 
+    // Hotkey switches for the host API (API.cpp), as in the build bundled with Risa's All In One Menu 7.2.2:
+    // the open hotkey and the close hotkey (iHotkey + iModifier) can be turned off by a host menu; the iExtraExit
+    // keys (Esc) still close the menu. Both start on.
+    static inline std::atomic<bool> openHotkeyEnabled{ true };
+    static inline std::atomic<bool> closeHotkeyEnabled{ true };
+
 private:
     static inline std::uint32_t _configVersion{ 0 };
 };
