@@ -60,7 +60,13 @@ SKSEPluginLoad(const SKSE::LoadInterface* a_skse)
     auto plugin = SKSE::PluginDeclaration::GetSingleton();
     SKSE::log::info("{} {} is loading...", plugin->GetName(), plugin->GetVersion().string("."sv));
 
-    SKSE::Init(a_skse);
+    // CommonLibVR 12.1: keep the logger set up above (default .log = true would reopen and truncate it).
+    SKSE::Init(a_skse, { .log = false });
+    // CommonLibVR 12.1 allocates the trampoline only once (std::call_once), so the 14 bytes each CallHook asks for
+    // covered only the first hook and the second write_call failed ("Failed to handle allocation request").
+    // Reserve room for all three hooks (3 x 14) here, before any Install(); their later AllocTrampoline(14) is a no-op.
+    SKSE::AllocTrampoline(64);
+    SKSE::log::info("1.7.104 port (CommonLibVR 12.1, Address Library v5)");
     {
         std::scoped_lock lock{ Configuration::Mutex(), Translation::Mutex() };
 
