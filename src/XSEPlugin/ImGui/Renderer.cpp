@@ -77,7 +77,7 @@ namespace ImGui
             return;
         }
 
-        const auto swapChain = (IDXGISwapChain*)renderer->data.renderWindows[0].swapChain;
+        const auto swapChain = (IDXGISwapChain*)renderer->GetRuntimeData().renderWindows[0].swapChain;
         if (!swapChain) {
             SKSE::log::error("couldn't find swapChain");
             return;
@@ -89,8 +89,8 @@ namespace ImGui
             return;
         }
 
-        const auto device = (ID3D11Device*)renderer->data.forwarder;
-        const auto context = (ID3D11DeviceContext*)renderer->data.context;
+        const auto device = (ID3D11Device*)renderer->GetRuntimeData().forwarder;
+        const auto context = (ID3D11DeviceContext*)renderer->GetRuntimeData().context;
 
         ImGui::CreateContext();
 
