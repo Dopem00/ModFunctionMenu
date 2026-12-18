@@ -1,0 +1,20 @@
+{
+  "name": "ccld-modfunctionmenu",
+  "version-string": "1.5.0",
+  "description": "Mod Function Menu, 1.7.104 port built against alandtse CommonLibVR 12.1 (see README.md)",
+  "homepage": "https://github.com/ccldrepo/ModFunctionMenu",
+  "builtin-baseline": "3af1d1e60af2b2abf55760538cd607829029b07a",
+  "dependencies": [
+    "abseil",
+    "directxmath",
+    "directxtk",
+    "fmt",
+    { "name": "freetype", "default-features": false, "features": ["png", "zlib"] },
+    "libpng",
+    "rapidcsv",
+    "spdlog",
+    "tomlplusplus",
+    "xbyak",
+    "zlib"
+  ]
+}
