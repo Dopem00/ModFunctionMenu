@@ -30,6 +30,21 @@ Branch `port-1.7.104` = upstream `a6fd06d` (v1.5.0 and the five fix commits afte
 Release tag `v1.5.0-1.7.104`. The DLL from this branch is distributed under GPL-3.0-or-later because it links CommonLibVR
 (GPL-3.0-or-later); the original licence and credits stay as they are (see `NOTICE.txt` in the release).
 
+### License
+
+Copyright (c) 2024 ccld (Mod Function Menu, the original; MIT licence, see `LICENSE`).
+Copyright (C) 2026 Dopem (the 1.7.104 port changes).
+
+The DLL built from this branch links CommonLibSSE NG (GPL-3.0-or-later), so this port is distributed under the
+GNU General Public License v3 or later; the full text is in `COPYING`. ccld's original code keeps its MIT licence (`LICENSE`).
+
+This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public
+License as published by the Free Software Foundation, either version 3 of the License, or (at your option) any later
+version. This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the
+implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for more
+details. You should have received a copy of the GNU General Public License along with this program. If not, see
+<https://www.gnu.org/licenses/>.
+
 ### Building the 1.7.104 port
 
 Visual Studio 2022 (MSVC 19.44), CMake 3.24+, Ninja, vcpkg in manifest mode, and a checkout of alandtse/CommonLibVR `ng` 12.1.0 (commit `8ffc2b74af015f837de53cc02b0cb470a15678e4`).
