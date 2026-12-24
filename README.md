@@ -27,7 +27,7 @@ Branch `port-1.7.104` = upstream `a6fd06d` (v1.5.0 and the five fix commits afte
   on, so without such a menu nothing changes.
 - No feature change.
 
-Release tag `v1.5.0-1.7.104`. The DLL from this branch is distributed under GPL-3.0-or-later because it links CommonLibVR
+Release tag `v1.5.0-1.7.104-r2`. The DLL from this branch is distributed under GPL-3.0-or-later because it links CommonLibVR
 (GPL-3.0-or-later); the original licence and credits stay as they are (see `NOTICE.txt` in the release).
 
 ### License
