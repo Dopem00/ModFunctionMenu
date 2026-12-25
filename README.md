@@ -7,8 +7,8 @@ All credit for the mod goes to its author; this fork only changes what is needed
 
 - **Unofficial.** Not made or supported by the original author. Please report problems with this build to the fork's
   issues, not to the original author.
-- **Requires the original mod.** Install the original first, then put this DLL over it. Nothing else of the original
-  is changed or shipped here.
+- **Requires the original mod and what it needs:** SKSE64 2.3.x, Address Library (main file) and ImGui Resources.
+  Install the original first, then put this DLL over it. Nothing else of the original is changed or shipped here.
 - Tested on Skyrim 1.7.104 only (SKSE 2.3.1 and Address Library format 5).
 
 Why: the original DLL is built on a CommonLibSSE-NG that cannot read Address Library format 5 (`versionlib-1-7-*.bin`,
